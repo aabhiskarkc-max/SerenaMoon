@@ -1,0 +1,8 @@
+
+{
+  "name": "Serena Moon - Digital Art Gallery",
+  "description": "A premium, subscription-based solo creator platform for artistic expression, fine art photography, and protected digital storytelling by Serena Moon.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

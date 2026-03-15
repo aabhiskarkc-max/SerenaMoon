@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serena Moon | Private Digital Art Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-ocean: #03070a;
+            --moonlight: #e2e8f0;
+            --accent: #94a3b8;
+        }
+        
+        * {
+          cursor: none !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-ocean);
+            color: #cbd5e1;
+            user-select: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            overflow-x: hidden;
+            letter-spacing: 0.05em;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .fine-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Film Grain Effect */
+        body::after {
+            content: "";
+            position: fixed;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            pointer-events: none;
+            opacity: 0.08;
+            z-index: 9999;
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes grain {
+          0%, 100% { transform:translate(0, 0) }
+          10% { transform:translate(-5%, -10%) }
+          30% { transform:translate(3%, -15%) }
+          50% { transform:translate(12%, 9%) }
+          70% { transform:translate(9%, 4%) }
+          90% { transform:translate(-1%, 7%) }
+        }
+
+        /* Custom Gallery Cursor */
+        #custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+        
+        #custom-cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease;
+        }
+
+        .moon-glow {
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.05);
+        }
+        
+        .blur-on-inactive {
+            transition: filter 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .window-blurred .blur-on-inactive {
+            filter: blur(60px) brightness(0.1) saturate(0);
+        }
+
+        /* Nav Animations */
+        .moon-track {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lunar-orb {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+            animation: moon-orbit 30s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .lunar-orb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--deep-ocean);
+            border-radius: 50%;
+            animation: moon-phase-cycle 30s infinite linear;
+        }
+        
+        @keyframes moon-phase-cycle {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(50%); }
+            50% { transform: translateX(100%); }
+            75% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes moon-orbit {
+            0% { transform: translateX(-10vw); }
+            100% { transform: translateX(110vw); }
+        }
+
+        /* Waves Animation */
+        .waves {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          margin-bottom: -7px; /* Fix for safari gap */
+          min-height: 100px;
+          max-height: 150px;
+        }
+
+        .parallax > use {
+          animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        .parallax > use:nth-child(1) {
+          animation-delay: -2s;
+          animation-duration: 7s;
+        }
+        .parallax > use:nth-child(2) {
+          animation-delay: -3s;
+          animation-duration: 10s;
+        }
+        .parallax > use:nth-child(3) {
+          animation-delay: -4s;
+          animation-duration: 13s;
+        }
+        .parallax > use:nth-child(4) {
+          animation-delay: -5s;
+          animation-duration: 20s;
+        }
+        @keyframes move-forever {
+          0% {
+            transform: translate3d(-90px, 0, 0);
+          }
+          100% {
+            transform: translate3d(85px, 0, 0);
+          }
+        }
+
+        /* Navigation Ripple Effect */
+        .nav-ripple-container {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 1.2s ease-out;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(4px);
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Image Masking / Reveal Effect */
+        .reveal-frame {
+            position: relative;
+            overflow: hidden;
+            clip-path: inset(0 0 0 0);
+        }
+        
+        .reveal-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--deep-ocean);
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+        
+        .reveal-frame.active::after {
+            transform: scaleX(0);
+        }
+
+        .vignette {
+          position: fixed;
+          inset: 0;
+          box-shadow: inset 0 0 200px rgba(0,0,0,0.8);
+          pointer-events: none;
+          z-index: 50;
+        }
+
+        /* Typography spacing */
+        .tracking-widest-plus {
+            letter-spacing: 0.8em;
+        }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-ring"></div>
+    <div class="vignette"></div>
+    <div class="tide-overlay"></div>
+    <div id="root"></div>
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        const cursorRing = document.getElementById('custom-cursor-ring');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 4}px, 0)`;
+            cursorRing.style.transform = `translate3d(${e.clientX - 20}px, ${e.clientY - 20}px, 0)`;
+        });
+
+        document.addEventListener('mousedown', () => {
+          cursorRing.style.width = '30px';
+          cursorRing.style.height = '30px';
+          cursorRing.style.transform = cursorRing.style.transform.replace('20px', '15px');
+        });
+        
+        document.addEventListener('mouseup', () => {
+          cursorRing.style.width = '40px';
+          cursorRing.style.height = '40px';
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
